@@ -1,0 +1,61 @@
+name: thegreenspa_therapist_app
+description: The Green Spa — therapist tablet companion (plain Flutter rewrite).
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+  flutter: '>=3.22.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
+
+  # Navigation
+  go_router: ^14.6.2
+
+  # HTTP
+  dio: ^5.7.0
+
+  # Storage
+  shared_preferences: ^2.3.4
+
+  # SVG (for body silhouettes)
+  flutter_svg: ^2.0.10
+  path_drawing: ^1.0.1
+
+  # Fonts
+  google_fonts: ^6.2.1
+
+  # Device + QR
+  device_info_plus: ^11.2.0
+  mobile_scanner: ^7.2.0
+
+  # Misc
+  intl: ^0.19.0
+  collection: ^1.18.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Riverpod codegen
+  build_runner: ^2.4.13
+  riverpod_generator: ^2.6.3
+  riverpod_lint: ^2.6.3
+  custom_lint: ^0.7.0
+
+  # Lints
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/svg/
+
+  # Fonts loaded via google_fonts package; no asset declarations needed.

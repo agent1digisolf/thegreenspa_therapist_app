@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 720" width="360" height="720" fill="none" aria-label="Body silhouette — front view">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ECEBE4"></stop>
+      <stop offset="1" stop-color="#E6E5DE"></stop>
+    </linearGradient>
+  </defs>
+  <g fill="url(#g)" stroke="#C4C8BC" stroke-width="1">
+    <ellipse cx="180" cy="58" rx="36" ry="42"></ellipse>
+    <path d="M168 96 Q180 110 192 96 L196 116 Q180 124 164 116 Z"></path>
+    <path d="M120 130 Q180 108 240 130 L256 240 Q256 320 244 360 L116 360 Q104 320 104 240 Z"></path>
+    <path d="M118 132 Q88 200 84 280 Q80 360 88 410 L106 412 Q112 360 114 290 Q118 220 130 158 Z"></path>
+    <path d="M242 132 Q272 200 276 280 Q280 360 272 410 L254 412 Q248 360 246 290 Q242 220 230 158 Z"></path>
+    <path d="M84 410 Q80 470 78 520 L96 522 Q100 470 106 412 Z"></path>
+    <path d="M276 410 Q280 470 282 520 L264 522 Q260 470 254 412 Z"></path>
+    <path d="M116 360 L244 360 L250 430 Q220 446 180 446 Q140 446 110 430 Z"></path>
+    <path d="M118 430 Q126 540 130 600 Q132 660 140 700 L172 700 Q178 660 178 600 Q178 540 180 446 Z"></path>
+    <path d="M242 430 Q234 540 230 600 Q228 660 220 700 L188 700 Q182 660 182 600 Q182 540 180 446 Z"></path>
+    <path d="M138 700 Q124 712 124 720 L172 720 L172 700 Z"></path>
+    <path d="M222 700 Q236 712 236 720 L188 720 L188 700 Z"></path>
+  </g>
+</svg>
