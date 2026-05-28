@@ -128,7 +128,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
   Future<void> _routeNext() async {
     final repo = await ref.read(deviceTokenRepositoryProvider.future);
     if (!mounted) return;
-    context.go(repo.isPaired ? '/scanner' : '/pairing');
+    context.go(repo.isPaired ? '/standby' : '/pairing');
   }
 
   @override
@@ -314,7 +314,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                     ),
                     onPressed: _devSkipToScanner,
                     icon: const Icon(Icons.developer_mode, size: 16),
-                    label: const Text('Dev · skip to Scanner'),
+                    label: const Text('Dev · skip to Standby'),
                   ),
                   const SizedBox(width: 8),
                   TextButton.icon(
@@ -341,7 +341,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     await repo.save('DEV-DUMMY-DEVICE-TOKEN');
     ref.read(apiClientProvider).deviceToken = 'DEV-DUMMY-DEVICE-TOKEN';
     if (!mounted) return;
-    context.go('/scanner');
+    context.go('/standby');
   }
 }
 

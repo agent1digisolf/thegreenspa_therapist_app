@@ -7,10 +7,11 @@ import '../../features/rating/session_rating_screen.dart';
 import '../../features/scanner/qr_scanner_screen.dart';
 import '../../features/session/active_session_screen.dart';
 import '../../features/splash/splash_screen.dart';
+import '../../features/standby/standby_screen.dart';
 
 /// Top-level GoRouter. Linear flow per DESIGN.md:
-///   splash → pairing (one-time) → scanner ↔ body-preference
-///        → active-session → rating → back to scanner.
+///   splash → pairing (one-time) → standby → scanner → body-preference
+///        → active-session → rating → back to standby.
 ///
 /// SessionTimer (FF page) is replaced wholesale by ActiveSession landscape
 /// redesign; no portrait timer variant in the new app.
@@ -27,6 +28,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/pairing',
         name: 'pairing',
         builder: (_, __) => const DevicePairingScreen(),
+      ),
+      GoRoute(
+        path: '/standby',
+        name: 'standby',
+        builder: (_, __) => const StandbyScreen(),
       ),
       GoRoute(
         path: '/scanner',

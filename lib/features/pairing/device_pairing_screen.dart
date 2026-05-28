@@ -96,7 +96,9 @@ class _DevicePairingScreenState extends ConsumerState<DevicePairingScreen> {
         'deviceFingerprint': fingerprint,
         'deviceName': 'Tablet Spa',
       };
-      if (_qrToken.isNotEmpty && _qrToken != 'DEV-DUMMY-QR-TOKEN') {
+      if (_qrToken.isNotEmpty &&
+          _qrToken != 'DEV-DUMMY-QR-TOKEN' &&
+          _qrToken != 'MANUAL-ENTRY') {
         body['qrToken'] = _qrToken;
       }
       final response = await client.request(
@@ -116,7 +118,7 @@ class _DevicePairingScreenState extends ConsumerState<DevicePairingScreen> {
       await repo.save(paired.deviceToken);
       client.deviceToken = paired.deviceToken;
       if (!mounted) return;
-      context.go('/scanner');
+      context.go('/standby');
     } catch (e) {
       setState(() {
         _error = 'Terjadi kesalahan: $e';
@@ -246,12 +248,28 @@ class _ScanQrStepState extends State<_ScanQrStep> {
               ),
             ),
           ),
+          const SizedBox(height: 16),
+          // Always-available fallback: skip QR step and enter the pairing
+          // PIN by hand. Useful when receptionist reads the code aloud, or
+          // when the room QR sticker is damaged/missing.
+          TextButton.icon(
+            onPressed: () =>
+                widget.onScanned('MANUAL-ENTRY', 'this room'),
+            icon: const Icon(Icons.keyboard_outlined, size: 18),
+            label: const Text("I don't have a QR code · Enter PIN manually"),
+            style: TextButton.styleFrom(
+              foregroundColor: AppColors.primary,
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            ),
+          ),
           if (kDebugMode) ...[
-            const SizedBox(height: 24),
+            const SizedBox(height: 8),
             OutlinedButton.icon(
-              onPressed: () => widget.onScanned('DEV-DUMMY-QR-TOKEN', 'Dev Room'),
-              icon: const Icon(Icons.developer_mode),
-              label: const Text('Dev · skip camera, enter PIN manually'),
+              onPressed: () =>
+                  widget.onScanned('DEV-DUMMY-QR-TOKEN', 'Dev Room'),
+              icon: const Icon(Icons.developer_mode, size: 16),
+              label: const Text('Dev · skip camera (dummy token)'),
             ),
           ],
         ],

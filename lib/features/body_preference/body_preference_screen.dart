@@ -340,7 +340,9 @@ class _BodyPreferenceState extends State<BodyPreference>
     try {
       final pressure = switch (_pressureIdx) {
         0 => 'Light',
+        1 => 'Medium',
         2 => 'Strong',
+        3 => 'Extra',
         _ => 'Medium',
       };
 
@@ -428,7 +430,7 @@ class _BodyPreferenceState extends State<BodyPreference>
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 12),
         child: Row(children: [
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('Preferensi Tubuh',
+            const Text('Body Preferences',
                 style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
@@ -449,13 +451,13 @@ class _BodyPreferenceState extends State<BodyPreference>
   Widget _legend() => Row(children: [
         _dot(_cFocus),
         const SizedBox(width: 5),
-        const Text('Fokus',
+        const Text('Focus',
             style: TextStyle(
                 fontSize: 11, color: _cTextSub, fontWeight: FontWeight.w500)),
         const SizedBox(width: 14),
         _dot(_cAvoid),
         const SizedBox(width: 5),
-        const Text('Hindari',
+        const Text('Avoid',
             style: TextStyle(
                 fontSize: 11, color: _cTextSub, fontWeight: FontWeight.w500)),
       ]);
@@ -473,18 +475,18 @@ class _BodyPreferenceState extends State<BodyPreference>
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         child: Row(children: [
           _segGroup([
-            _seg('Pria', _gender == _Gender.male,
+            _seg('Male', _gender == _Gender.male,
                 () => setState(() => _gender = _Gender.male)),
-            _seg('Wanita', _gender == _Gender.female,
+            _seg('Female', _gender == _Gender.female,
                 () => setState(() => _gender = _Gender.female)),
           ]),
           const SizedBox(width: 10),
           Container(width: 1, height: 26, color: _cBorder),
           const SizedBox(width: 10),
           _segGroup([
-            _seg('Depan', _view == _BodyView.front,
+            _seg('Front', _view == _BodyView.front,
                 () => setState(() => _view = _BodyView.front)),
-            _seg('Belakang', _view == _BodyView.back,
+            _seg('Back', _view == _BodyView.back,
                 () => setState(() => _view = _BodyView.back)),
           ]),
         ]),
@@ -522,13 +524,13 @@ class _BodyPreferenceState extends State<BodyPreference>
         color: _cSurface,
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
         child: Row(children: [
-          _modeChip('Fokus', _TouchMode.focus, Icons.radio_button_checked,
+          _modeChip('Focus', _TouchMode.focus, Icons.radio_button_checked,
               _cFocus, _cFocusLite),
           const SizedBox(width: 8),
           _modeChip(
-              'Hindari', _TouchMode.avoid, Icons.block, _cAvoid, _cAvoidLite),
+              'Avoid', _TouchMode.avoid, Icons.block, _cAvoid, _cAvoidLite),
           const SizedBox(width: 8),
-          _modeChip('Hapus', _TouchMode.clear, Icons.close, _cTextSub, _cBg),
+          _modeChip('Clear', _TouchMode.clear, Icons.close, _cTextSub, _cBg),
         ]),
       );
 
@@ -695,21 +697,31 @@ class _BodyPreferenceState extends State<BodyPreference>
   // ── Pressure ─────────────────────────────────────────────
 
   Widget _pressureSection() {
-    const labels = ['Ringan', 'Sedang', 'Kuat'];
-    const icons = [Icons.air, Icons.pan_tool_outlined, Icons.fitness_center];
-    const descs = ['Lembut & relaks', 'Seimbang', 'Dalam & intens'];
+    const labels = ['Light', 'Medium', 'Strong', 'Extra'];
+    const icons = [
+      Icons.air,
+      Icons.pan_tool_outlined,
+      Icons.fitness_center,
+      Icons.local_fire_department,
+    ];
+    const descs = [
+      'Gentle & relaxing',
+      'Balanced',
+      'Deep & intense',
+      'Firmest pressure',
+    ];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      _sectionLabel('TEKANAN PIJAT'),
+      _sectionLabel('PRESSURE'),
       const SizedBox(height: 10),
       Row(
-          children: List.generate(3, (i) {
+          children: List.generate(4, (i) {
         final active = i == _pressureIdx;
         return Expanded(
             child: GestureDetector(
           onTap: () => setState(() => _pressureIdx = i),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
-            margin: EdgeInsets.only(right: i < 2 ? 8 : 0),
+            margin: EdgeInsets.only(right: i < 3 ? 8 : 0),
             padding: const EdgeInsets.symmetric(vertical: 12),
             decoration: BoxDecoration(
               color: active ? _cAccentLite : _cBg,
@@ -742,7 +754,7 @@ class _BodyPreferenceState extends State<BodyPreference>
 
   Widget _zonesSection() =>
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        _sectionLabel('AREA DIPILIH'),
+        _sectionLabel('SELECTED ZONES'),
         const SizedBox(height: 10),
         if (_focusZones.isEmpty && _avoidZones.isEmpty)
           Container(
@@ -756,7 +768,7 @@ class _BodyPreferenceState extends State<BodyPreference>
               Icon(Icons.touch_app_outlined, size: 16, color: _cTextMuted),
               SizedBox(width: 8),
               Expanded(
-                  child: Text('Tap zona pada tubuh untuk memilih',
+                  child: Text('Tap a body zone to select',
                       style: TextStyle(fontSize: 11, color: _cTextMuted))),
             ]),
           )
@@ -819,40 +831,68 @@ class _BodyPreferenceState extends State<BodyPreference>
         ),
       ]);
 
-  // ── Save button ──────────────────────────────────────────
+  // ── Clear all (reset zones + pressure + notes) ───────────
 
-  Widget _saveBtn() => SizedBox(
-        width: double.infinity,
-        child: AnimatedOpacity(
-          opacity: _isSaving ? .6 : 1.0,
-          duration: const Duration(milliseconds: 200),
-          child: ElevatedButton(
-            onPressed: _isSaving ? null : _save,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: _cAccent,
-              foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(vertical: 15),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14)),
-              elevation: 0,
+  void _clearAll() {
+    setState(() {
+      for (final z in _all) {
+        z.state = ZoneState.normal;
+      }
+      _notesCtrl.clear();
+      _pressureIdx = 1; // reset to Medium
+      _tooltipText = null;
+    });
+  }
+
+  // ── Save row (Clear all + Save) ──────────────────────────
+
+  Widget _saveBtn() => Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          TextButton(
+            onPressed: _isSaving ? null : _clearAll,
+            style: TextButton.styleFrom(
+              foregroundColor: _cTextSub,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             ),
-            child: _isSaving
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(
-                        color: Colors.white, strokeWidth: 2))
-                : const Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                        Text('Simpan & Lanjutkan',
+            child: const Text(
+              'Clear all',
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+            ),
+          ),
+          AnimatedOpacity(
+            opacity: _isSaving ? .6 : 1.0,
+            duration: const Duration(milliseconds: 200),
+            child: ElevatedButton(
+              onPressed: _isSaving ? null : _save,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: _cAccent,
+                foregroundColor: Colors.white,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 28, vertical: 15),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(28)),
+                elevation: 0,
+              ),
+              child: _isSaving
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(
+                          color: Colors.white, strokeWidth: 2))
+                  : const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text('Save & begin treatment',
                             style: TextStyle(
                                 fontSize: 13, fontWeight: FontWeight.w700)),
                         SizedBox(width: 6),
                         Icon(Icons.arrow_forward_rounded, size: 16),
                       ]),
+            ),
           ),
-        ),
+        ],
       );
 
   // ── Utils ────────────────────────────────────────────────

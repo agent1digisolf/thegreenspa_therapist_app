@@ -98,7 +98,7 @@ class _SessionRatingScreenState extends ConsumerState<SessionRatingScreen> {
       ref.read(currentSessionProvider.notifier).state = null;
       ref.read(bodyPreferenceProvider.notifier).state = null;
       if (!mounted) return;
-      context.go('/scanner');
+      context.go('/standby');
     } catch (e) {
       setState(() {
         _error = 'Terjadi kesalahan: $e';
@@ -110,7 +110,7 @@ class _SessionRatingScreenState extends ConsumerState<SessionRatingScreen> {
   void _skip() {
     ref.read(currentSessionProvider.notifier).state = null;
     ref.read(bodyPreferenceProvider.notifier).state = null;
-    context.go('/scanner');
+    context.go('/standby');
   }
 
   @override
